@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./style.css">
+    <title>Crops and livestock production and trade insights in Southern Asia (2020-2023)</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Crops and Livestock <br> Production and Trade Insights in Southern Asia (2020-2023)</h1>
+    </header>
+
+    <nav>
+        <a href="products"><b>Back to products</b></a>
+    </nav>
+
+    <!-- Displaying the selected product name and selected year -->
+    <h2> Top 5 Importers, Exporters and Producers of {{item}} ({{year}}) by weight (t)</h2>
+
+    <!-- Container accomodating divisions for top importers, top exporters and top producers -->
+    <div id="flexContainer">
+
+        <!-- Division for top importer countries -->
+        <div>
+            <b>Top Importers</b>
+            <table>
+                <!-- Iterating over top 5 importers -->
+                {{#importers}}
+                <tr>
+                    <!-- Displaying the country name and import quantity -->
+                    <td>{{AREA}}: {{TRADE_VALUE}} (t)</td>
+                </tr>
+                {{/importers}}
+            </table>
+        </div>
+
+        <!-- Division for top exporter countries -->
+        <div>
+            <b>Top Exporters</b>
+            <table>
+                <!-- Iterating over top 5 exporters -->
+                {{#exporters}}
+                <tr>
+                    <!-- Displaying the country name and export quantity -->
+                    <td>{{AREA}}: {{TRADE_VALUE}} (t)</td>
+                </tr>
+                {{/exporters}}
+            </table>
+        </div>
+
+        <!-- Division for top producer countries -->
+        <div>
+            <b>Top Producers</b>
+            <table>
+                <!-- Iterating over top 5 producers -->
+                {{#producers}}
+                <tr>
+                    <!-- Displaying the country name and production quantity -->
+                    <td>{{AREA}}: {{PRODUCTION_VALUE}} (t)</td>
+                </tr>
+                {{/producers}}
+            </table>
+        </div>
+    </div>
+
+    <h2>
+        Countries that are among top importers of {{item}} ({{year}}) by weight (t) <br> 
+        (despite being among top producers)
+    </h2>
+
+    <table>
+        <!-- Iterating over countries which belong to both top importers and top producers -->
+        {{#importersProducers}}
+        <!-- Displaying the top importer + producer country -->
+        <tr><td style = "text-align:center">{{.}}</td></tr>
+        {{/importersProducers}}
+    </table>
+
+</body>
+
+</html>

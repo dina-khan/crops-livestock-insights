@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./style.css">
+    <title>Crops and livestock production and trade insights in Southern Asia (2020-2023)</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Crops and Livestock <br> Production and Trade Insights in Southern Asia (2020-2023)</h1>
+    </header>
+
+    <nav>
+        <a href="search"><b>Back to Search</b></a>
+    </nav>
+
+    <!-- Displaying the selected product name, selected area name and selected year -->
+    <h2> Production and Trade of {{item}} in {{area}} ({{year}})</h2>
+
+    <!-- Container accomodating divisions for production data and trade data -->
+    <div id="flexContainer">
+
+        <!-- Division for production statistics -->
+        <div>
+            <h2>Production</h2>
+            <table>
+                <!-- Iterating over production data -->
+                {{#production}}
+                <tr>
+                    <!-- Displaying the production metric name, value, unit and flag description -->
+                    <td>{{METRIC}}</td>
+                    <td>{{PRODUCTION_VALUE}} {{UNIT}} ({{FLAG_DESCRIPTION}})</td>
+                </tr>
+                {{/production}}
+            </table>
+        </div>
+
+        <hr>
+
+        <!-- Division for trade statistics -->
+        <div>
+            <h2>Trade</h2>
+            <table>
+                <!-- Iterating over trade data -->
+                {{#trade}}
+                <tr>
+                    <!-- Displaying the trade metric name, value, unit and flag description -->
+                    <td>{{METRIC}}</td>
+                    <td>{{TRADE_VALUE}} {{UNIT}} ({{FLAG_DESCRIPTION}})</td>
+                </tr>
+                {{/trade}}
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

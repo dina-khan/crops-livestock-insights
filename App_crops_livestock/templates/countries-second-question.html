@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./style.css">
+    <title>Crops and livestock production and trade insights in Southern Asia (2020-2023)</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Crops and Livestock <br> Production and Trade Insights in Southern Asia (2020-2023)</h1>
+    </header>
+
+    <nav>
+        <a href="countries"><b>Back to countries</b></a>
+    </nav>
+
+    <!-- Displaying the selected area name and selected year -->
+    <h2> Crops and Livestock Import/Production Ratio of {{area}} ({{year}}) (by weight t)</h2>
+
+    <div>
+        <!-- Displaying the total import and export quantity of crops and livestock -->
+        <b>Total Imports:</b> {{imports}} (t)<br>
+        <b>Total Production:</b> {{production}} (t)<br>
+
+        <!-- Displaying the import quantity/ production quantity ratio -->
+        <b>Import Quantity by Production Quantity Ratio: </b> {{importRatio}} 
+    </div>
+
+</body>
+
+</html>

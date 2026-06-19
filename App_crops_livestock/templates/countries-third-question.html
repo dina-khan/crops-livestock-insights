@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./style.css">
+    <title>Crops and livestock production and trade insights in Southern Asia (2020-2023)</title>
+</head>
+
+<body>
+    <header>
+        <h1>Crops and Livestock <br> Production and Trade Insights in Southern Asia (2020-2023)</h1>
+    </header>
+    <nav>
+        <a href="countries"><b>Back to countries</b></a>
+    </nav>
+
+    <!-- Displaying the selected area name and selected year -->
+    <h2> Top 5 Crops and Livestock Products of {{area}} ({{year}}) by weight (t)</h2>
+
+    <!-- Container accomodating the divisions for most exported, most imported and most produced products -->
+    <div id="flexContainer">
+
+        <!-- Division for most imported products -->
+        <div>
+            <b>Most imported products:</b> 
+            <table>
+                <!-- Iterating over products -->
+                {{#imports}}
+                <!-- Displaying the product name and import quantity -->
+                    <tr><td>{{ITEM}}: {{TRADE_VALUE}} (t)</td></tr>
+                {{/imports}}
+            </table> 
+        </div>
+
+        <!-- Division for most exported products -->
+        <div>
+            <b>Most exported products:</b>
+            <table>
+                <!-- Iterating over products -->
+                {{#exports}}
+                <!-- Displaying the product name and export quantity -->
+                 <tr><td>{{ITEM}}: {{TRADE_VALUE}} (t)</td></tr>
+                {{/exports}}
+            </table>
+        </div>
+
+        <!-- Division for most produced products -->
+        <div>
+            <b>Most produced products:</b>
+            <table>
+                <!-- Iterating over products -->
+                {{#production}}
+                <!-- Displaying the product name and production quantity -->
+                <tr><td>{{ITEM}}: {{PRODUCTION_VALUE}} (t)</td></tr>
+                {{/production}}
+            </table>
+        </div>
+    </div>
+
+</body>
+
+</html>

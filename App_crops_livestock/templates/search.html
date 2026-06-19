@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./style.css">
+    <title>Crops and livestock production and trade insights in Southern Asia (2020-2023)</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Crops and Livestock <br> Production and Trade Insights in Southern Asia (2020-2023)</h1>
+    </header>
+
+    <nav>
+        <a href="./"><b>Home</b></a>
+        <a href="countries"><b>Country Insights</b></a>
+        <a href="products"><b>Product Insights</b></a>
+    </nav>
+
+    <h2> Search crops and livestock production and trade data (by country, item, and year)</h2>
+
+    <!-- Search form through which the user can select a country, product and year -->
+    <!-- The form action calls a GET route which renders a template displaying the search results -->
+    <form action = "display-search" method = "get">
+
+        <!-- Container which accomodates all radio buttons selection lists (countries, years, products) -->
+        <div id="selection-area">
+            <div>
+                <h3>Country</h3>
+                {{#areas}}
+                    <!-- Countries selection radio buttons list -->
+                    <input type="radio" name="area" value="{{AREA_CODE}}" required> {{AREA}} <br>
+                {{/areas}}
+            </div>
+            
+            <div>
+                <h3>Product/Item</h3>
+                {{#items}}
+                    <!-- Products selection radio buttons list -->
+                    <input type="radio" name="item" value="{{ITEM_CODE}}" required> {{ITEM}} <br>
+                {{/items}}
+            </div>
+
+            <div>
+                <h3>Year</h3>
+                {{#years}}
+                    <!-- Years selection radio buttons list -->
+                    <input type="radio" name="year" value="{{PRODUCTION_YEAR}}" required> {{PRODUCTION_YEAR}} <br>
+                {{/years}}
+            </div>
+        </div>
+
+        <button type="submit">Search</button>
+    </form>
+    
+</body>
+
+</html>

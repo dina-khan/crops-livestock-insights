@@ -1,0 +1,11 @@
+Trade Metric Code,Trade Metric,Unit
+5610,Import quantity,t
+5622,Import value,1000 USD
+5910,Export quantity,t
+5922,Export value,1000 USD
+5607,Import quantity,No
+5907,Export quantity,No
+5908,Export quantity,An
+5609,Import quantity,1000 An
+5909,Export quantity,1000 An
+5608,Import quantity,An

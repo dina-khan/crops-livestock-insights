@@ -1,0 +1,123 @@
+
+
+/* Universal style for the body of all webpages */
+body {
+    background-color: beige;
+    margin: 0px;
+    text-align:center;
+}
+
+/* Styling the navigation bar and header */
+nav, header{
+    background-color:darkolivegreen;
+    padding:20px;
+}
+
+/* Styling the header text color*/
+header {
+    color: beige;
+}
+
+/* Styling the navigation bar so links appear to the right side */
+nav {
+    text-align: right;
+}
+
+/* Styling links */
+a {
+    color: darkolivegreen;
+    margin: 10px;
+    background-color: beige;
+    padding:10px;
+    border-radius: 5px;
+}
+
+/* Coloring the links differently when the mouse hovers over them */
+a:hover {
+    background-color: bisque;
+}
+
+/* Styling buttons */
+button {
+    background-color: darkolivegreen;
+    color: beige;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    margin: 10px;
+}
+
+/* Coloring buttons differently when the mouse hovers over them */
+button:hover {
+    background-color: darkslategray;
+}
+
+/* Styling tables to take up the entire width and
+* and setting the background color of tables to a slightly 
+* darker color than the body of the webpage */
+table {
+    width: 100%;
+    background-color: bisque;
+}
+
+/* Styling table cells */
+td {
+    width: 50%;
+    border: 2px solid darkolivegreen;
+    text-align: left;
+}
+
+/* Styling subheadings */
+h2 {
+    color: darkolivegreen;
+}
+
+/* Coloring rules */
+hr {
+    border-color: darkolivegreen;
+}
+
+/* Container which holds lists of radio buttons that the user selects from.
+*  This container is used on the search page, the countries insights page, and the products insights page */
+#selection-area {
+    justify-content: space-evenly;
+}
+
+/* Radio buttons lists within the parent container of #selection-area. 
+* Styling the selection lists so they have a fixed height, and enabling vertical scroll.*/
+#selection-area div {
+    height:180px;
+    overflow-y: scroll;
+    color:black;
+    background-color:bisque;
+    margin:10px;
+    border-radius: 10px;
+    text-align: left;
+    padding:10px;
+    border: 5px double darkolivegreen;
+}
+
+
+/* Responsive media query for larger screen sizes */
+@media only screen and (min-width: 768px) {
+    /* Styling the parent container of radio buttons selection lists,
+    * so that the lists are displayed side by side on larger screens */
+    #selection-area {
+        display: flex;
+        width:100%;
+    }
+
+    /* Setting a fixed width for radio buttons selection lists */
+    #selection-area div {
+        width: 500px;
+    }
+
+    /* Defining styles for a container which is used for flex layout on different pages. */
+    #flexContainer {
+        display: flex;
+    }
+
+    #flexContainer div {
+        flex: 1;
+    }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./style.css">
+    <title>Crops and livestock production and trade insights in Southern Asia (2020-2023)</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Crops and Livestock <br> Production and Trade Insights in Southern Asia (2020-2023)</h1>
+    </header>
+
+    <nav>
+        <a href="./"><b>Home</b></a>
+        <a href="countries"><b>Country Insights</b></a>
+        <a href="search"><b>Search</b></a>
+    </nav>
+
+    <h2> Insights by Products</h2>
+
+    <!-- Form through which the user can select a product and year -->
+    <!-- The form action calls a GET route which renders a template displaying the product insights -->
+    <form action="products-insights"  method="get">
+
+        <!-- Container which accomodates all radio buttons selection lists (countries, years) -->
+        <div id="selection-area">
+            <div>
+                <h3>Product</h3>
+                {{#items}}
+                <!-- Products selection radio buttons list -->
+                <input type="radio" name="item" value="{{ITEM_CODE}}" required> {{ITEM}} <br>
+                {{/items}}
+            </div>
+
+            <div>
+                <h3>Year</h3>
+                {{#years}}
+                <!-- Years selection radio buttons list -->
+                <input type="radio" name="year" value="{{PRODUCTION_YEAR}}" required> {{PRODUCTION_YEAR}} <br>
+                {{/years}}
+            </div>
+        </div>
+
+        <button type="submit">
+            Top 5 importers, exporters and producers
+        </button>
+    </form>
+
+</body>
+
+</html>

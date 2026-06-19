@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./style.css">
+    <title>Crops and livestock production and trade insights in Southern Asia (2020-2023)</title>
+</head>
+
+<body>
+    <header>
+        <h1>Crops and Livestock <br> Production and Trade Insights in Southern Asia (2020-2023)</h1>
+    </header>
+    <nav>
+        <a href="./"><b>Home</b></a>
+        <a href="products"><b>Product Insights</b></a>
+        <a href="search"><b>Search</b></a>
+    </nav>
+    <h2> Insights by Country</h2>
+    <form method="get">
+
+        <!-- Container which accomodates all radio buttons selection lists (countries, years) -->
+        <div id="selection-area">
+
+            <div>
+                <h3>Country</h3>
+                {{#areas}}
+                <!-- Countries selection radio buttons list -->
+                <input type="radio" name="area" value="{{AREA_CODE}}" required> {{AREA}} <br>
+                {{/areas}}
+            </div>
+
+            <div>
+                <h3>Year</h3>
+                {{#years}}
+                <!-- Years selection radio buttons list -->
+                <input type="radio" name="year" value="{{PRODUCTION_YEAR}}" required> {{PRODUCTION_YEAR}} <br>
+                {{/years}}
+            </div>
+        </div>
+
+        <!-- Form submit button, the form action calls a GET route which renders the results page for the first question -->
+        <button formaction="countries-first-question" type="submit">
+            Total imports value vs exports value of crops and livestock
+        </button>
+        
+        <br>
+
+        <!-- Form submit button, the form action calls a GET route which renders the results for the second question -->
+        <button formaction="countries-second-question" type="submit">
+            Total imports quantity vs production quantity of crops and livestock 
+        </button>
+        
+        <br>
+        
+        <!-- Form submit button, the form action calls a GET route which renders the results for the third question -->
+        <button formaction="countries-third-question" type="submit">
+            Top 5 produced, imported, exported products by quantity (t)
+        </button>
+        
+        <br>
+    </form>
+</body>
+
+</html>
